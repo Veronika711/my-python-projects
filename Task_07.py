@@ -94,26 +94,33 @@ persons = [
 ]
 
 while True:
-    f_name = str(input("Enter first name: ")).strip().capitalize()
+    f_name = input("Enter first name: ").strip().capitalize()
 
     if f_name.lower() == "stop":
         break
 
+    found_name = False
+
     for per in persons:
         if per[0] == f_name:
-            l_name = str(input("Enter last name: ")).strip().capitalize()
-
-            if l_name.lower() == "stop":
-                break
-
-            if per[1] == l_name:
-                print("- Age:", per[2])
-            else:
-                print("- არ არის მოცემული გვარი!")
-
+            found_name = True
             break
 
-    else:
+    if not found_name:
         print("- არ არის მოცემული სახელი!")
+        continue
+
+    l_name = input("Enter last name: ").strip().capitalize()
+
+    if l_name.lower() == "stop":
+        break
+
+    for per in persons:
+        if per[0] == f_name and per[1] == l_name:
+            print("- Age:", per[2])
+            break
+    else:
+        print("- არ არის მოცემული გვარი!")
 
 print("----------------------------------------------------------------------------------------")
+
