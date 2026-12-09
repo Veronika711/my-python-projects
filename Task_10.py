@@ -46,10 +46,11 @@ print("Even numbers:", even_list)
 #   (ანუ დიდ და პატარა ასოებს არ უნდა ჰქონდეს მნიშვნელობა!)
 
 print("#3 ---------------------------------------------------------------")
+import string
 
 def count_words(sentence):
 
-    words = sentence.lower().replace(".", "").split()
+    words = sentence.lower().split(string.punctuation)
 
     result = {}
 
