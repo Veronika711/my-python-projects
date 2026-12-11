@@ -17,7 +17,7 @@ from faker import Faker
 
 fake = Faker()
 
-def generate_student(numb: int) -> dict[str, int | str]:
+def generate_student(numb: int) -> dict:
 
     student = {
         "ID": numb,
@@ -42,7 +42,7 @@ cnt = int(input("Enter students quantity: "))
 # ყურადღება მიაქციეთ იმას,რომ ამ ლისტში არსებული დიქტის აიდები უნდა იწყებოდეს 1დან და ავტომატურად იზრდებოდეს 1ით!
 
 
-def generate_students(numbs: int) -> list[dict[str, int | str]]:
+def generate_students(numbs: int) -> list[dict]:
 
     # students = []
 
