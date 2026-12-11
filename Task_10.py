@@ -49,8 +49,9 @@ print("#3 ---------------------------------------------------------------")
 import string
 
 def count_words(sentence):
-
-    words = sentence.lower().split(string.punctuation)
+    
+    words = sentence.lower().split()
+    words = [w.strip(string.punctuation) for w in words]
 
     result = {}
 
